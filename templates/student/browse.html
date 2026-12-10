@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Browse — KanoLodge{% endblock %}
+{% block page %}student_browse{% endblock %}
+{% block shell %}
+  <header class="h-20 px-8 flex items-center justify-between border-b border-border">
+    <h1 class="text-title">Find a room</h1>
+  </header>
+
+  <section class="p-8 space-y-5">
+    <div class="k-card p-4 flex items-center gap-3">
+      <label class="flex-1 flex items-center gap-2 h-10 rounded-control border border-border bg-white px-3">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" class="text-text-secondary"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search by title, neighbourhood, campus" class="k-input border-0 px-0 h-10 bg-transparent text-body focus:ring-0">
+      </label>
+      <select id="filter-type" class="k-btn k-btn--ghost k-btn--sm">
+        <option value="">All types</option>
+        <option value="self_contain">Self-contain</option>
+        <option value="shared_room">Shared room</option>
+        <option value="room_in_flat">Room in a flat</option>
+        <option value="hostel">Hostel</option>
+      </select>
+      <select id="filter-campus" class="k-btn k-btn--ghost k-btn--sm">
+        <option value="">Any campus</option>
+        <option value="BUK">Bayero University Kano</option>
+        <option value="KSP">Kano State Polytechnic</option>
+        <option value="YMSU">Yusuf Maitama Sule University</option>
+      </select>
+    </div>
+
+    <p id="total-count" class="text-body text-text-secondary">Loading…</p>
+    <div id="grid" class="grid grid-cols-3 gap-5"></div>
+    <div id="pagination-slot"></div>
+  </section>
+{% endblock %}
