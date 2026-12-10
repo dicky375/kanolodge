@@ -29,7 +29,9 @@ INSTALLED_APPS = [
     "apps.listings",
     "apps.bookings",
     "apps.billing",
-    "apps.dashboard",
+    "apps.landlord",
+    "apps.student",
+    "apps.staff",
 ]
 
 MIDDLEWARE = [

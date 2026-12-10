@@ -1,9 +1,9 @@
 // Add Property drawer — 4-step stepper (spec §9).
-import { h, clear } from "../components/dom";
-import { Drawer } from "../components/Drawer";
-import { showToast } from "../components/Toast";
-import { api } from "../api/client";
-import type { PropertyType } from "../api/types";
+import { h, clear } from "../../components/dom";
+import { Drawer } from "../../components/Drawer";
+import { showToast } from "../../components/Toast";
+import { api } from "../../api/client";
+import type { PropertyType } from "../../api/types";
 
 interface RoomDraft {
   label: string;

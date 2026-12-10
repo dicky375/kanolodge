@@ -1,8 +1,8 @@
 // CSV import modal with template download, dry-run preview, per-row errors.
-import { h, clear } from "../components/dom";
-import { Drawer } from "../components/Drawer";
-import { showToast } from "../components/Toast";
-import { api } from "../api/client";
+import { h, clear } from "../../components/dom";
+import { Drawer } from "../../components/Drawer";
+import { showToast } from "../../components/Toast";
+import { api } from "../../api/client";
 
 const TEMPLATE = `title,type,address,neighbourhood,campus,distance_km,room_label,beds,price,billing_period
 Example Hostel,hostel,12 Example Road,Kabuga,Bayero University Kano,2.4,Room A,2,120000,semester

@@ -1,10 +1,10 @@
-import { api } from "../api/client";
-import { DataTable, renderSkeleton } from "../components/DataTable";
-import { Pagination } from "../components/Pagination";
-import { qs, clear } from "../components/dom";
+import { api } from "../../api/client";
+import { DataTable, renderSkeleton } from "../../components/DataTable";
+import { Pagination } from "../../components/Pagination";
+import { qs, clear } from "../../components/dom";
 import { openAddPropertyDrawer } from "./addProperty";
 import { openImportModal } from "./importCsv";
-import type { Paginated, PropertyRow } from "../api/types";
+import type { Paginated, PropertyRow } from "../../api/types";
 
 interface State {
   q: string;
