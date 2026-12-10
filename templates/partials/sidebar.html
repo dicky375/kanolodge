@@ -1,0 +1,62 @@
+<aside id="sidebar" class="w-sidebar shrink-0 bg-bg-sidebar border-r border-border flex flex-col">
+  {# Logo row #}
+  <div class="h-16 px-5 flex items-center justify-between border-b border-border">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-7 w-7 rounded-control bg-brand-green text-white items-center justify-center font-semibold">K</span>
+      <span id="brand-wordmark" class="text-row-name font-semibold">KanoLodge</span>
+    </div>
+    <button id="sidebar-collapse"
+            type="button"
+            aria-label="Collapse sidebar"
+            class="p-1.5 rounded-control hover:bg-white text-text-secondary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M9 4v16"/>
+      </svg>
+    </button>
+  </div>
+
+  {# Quick actions #}
+  <div class="px-5 pt-5 pb-3">
+    <p class="text-label text-text-secondary uppercase">Quick actions</p>
+    <label class="mt-2 flex items-center gap-2 h-9 rounded-control border border-border bg-white px-3">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-text-secondary"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search" class="k-input border-0 px-0 h-9 bg-transparent text-body focus:ring-0">
+    </label>
+  </div>
+
+  {# MENU #}
+  <nav class="px-3 py-2 overflow-y-auto flex-1">
+    <p class="px-2 mb-1 text-label text-text-secondary uppercase">Menu</p>
+
+    {% with active="portfolio" %}
+      {% include "partials/nav_item.html" with href="/"           label="Overview"        icon="overview" %}
+      {% include "partials/nav_item.html" with href="/portfolio/" label="My Properties"   icon="portfolio" %}
+      {% include "partials/nav_item.html" with href="/bookings/"  label="Booking Requests" icon="calendar" disabled=True %}
+      {% include "partials/nav_item.html" with href="/students/"  label="Students"        icon="users"    disabled=True %}
+      {% include "partials/nav_item.html" with href="/billing/"   label="Billing"         icon="wallet" %}
+      {% include "partials/nav_item.html" with href="/verification/" label="Verification"  icon="file" %}
+      {% include "partials/nav_item.html" with href="/maintenance/" label="Maintenance"   icon="wrench"   disabled=True %}
+      {% include "partials/nav_item.html" with href="/calendar/"  label="Calendar"        icon="calendar" disabled=True %}
+      {% include "partials/nav_item.html" with href="/reports/"   label="Reports"         icon="chart"    disabled=True %}
+    {% endwith %}
+
+    <p class="px-2 mt-5 mb-1 text-label text-text-secondary uppercase">Help and support</p>
+    {% include "partials/nav_item.html" with href="/help/"     label="Users Guide"     icon="help" disabled=True %}
+    {% include "partials/nav_item.html" with href="/faq/"      label="FAQ"             icon="help" disabled=True %}
+    {% include "partials/nav_item.html" with href="/support/"  label="Contact Support" icon="help" disabled=True %}
+    {% include "partials/nav_item.html" with href="/settings/" label="Settings"        icon="settings" disabled=True %}
+  </nav>
+
+  {# User card #}
+  <div class="border-t border-border p-3 flex items-center gap-3">
+    <div class="h-9 w-9 rounded-full bg-brand-green text-white flex items-center justify-center text-sm font-semibold">T</div>
+    <div id="user-meta" class="min-w-0 flex-1">
+      <p class="text-body font-medium truncate">Theresa Webb</p>
+      <p class="text-[12px] text-text-secondary truncate">landlord@kanolodge.test</p>
+    </div>
+    <button type="button" class="p-1.5 rounded-control hover:bg-white text-text-secondary" aria-label="Sign out">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+    </button>
+  </div>
+</aside>

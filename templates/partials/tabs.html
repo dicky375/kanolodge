@@ -1,0 +1,9 @@
+{# Usage: {% include "partials/tabs.html" with active="properties" %} #}
+{% with active|default:"properties" as current %}
+<nav class="px-8 flex items-center gap-8 border-b border-border text-body">
+  <a href="?tab=properties" class="py-3 {% if current == 'properties' %}text-brand-green border-b-2 border-brand-green font-medium{% else %}text-text-secondary hover:text-text-primary{% endif %}">Properties</a>
+  <a href="?tab=rooms" class="py-3 {% if current == 'rooms' %}text-brand-green border-b-2 border-brand-green font-medium{% else %}text-text-secondary hover:text-text-primary{% endif %}">Rooms</a>
+  <a href="?tab=amenities" class="py-3 {% if current == 'amenities' %}text-brand-green border-b-2 border-brand-green font-medium{% else %}text-text-secondary hover:text-text-primary{% endif %}">Amenities</a>
+  <a href="?tab=verification" class="py-3 {% if current == 'verification' %}text-brand-green border-b-2 border-brand-green font-medium{% else %}text-text-secondary hover:text-text-primary{% endif %}">Verification</a>
+</nav>
+{% endwith %}

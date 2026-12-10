@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Properties — KanoLodge{% endblock %}
+{% block page %}portfolio{% endblock %}
+{% block shell %}
+  {% include "partials/header.html" with title="Properties" action_secondary="Import" action_primary="Add Property" %}
+  {% include "partials/tabs.html" with active="properties" %}
+
+  <section class="p-8">
+    <div class="k-card overflow-hidden">
+      <div class="px-6 py-4 flex items-center justify-between gap-4 border-b border-border">
+        <div class="flex items-center gap-2">
+          <h2 class="text-row-name font-semibold">Properties</h2>
+          <span id="total-count" class="text-body text-text-secondary">Total 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-2 h-9 w-64 rounded-control border border-border bg-white px-3">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-text-secondary"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search properties" class="k-input border-0 px-0 h-9 bg-transparent text-body focus:ring-0">
+          </label>
+          <select id="filter-type" class="k-btn k-btn--ghost k-btn--sm">
+            <option value="">Property Type</option>
+            <option value="self_contain">Self-contain</option>
+            <option value="shared_room">Shared room</option>
+            <option value="room_in_flat">Room in a flat</option>
+            <option value="hostel">Hostel</option>
+          </select>
+          <select id="filter-status" class="k-btn k-btn--ghost k-btn--sm">
+            <option value="">Property Status</option>
+            <option value="occupied">Occupied</option>
+            <option value="vacant">Vacant</option>
+          </select>
+        </div>
+      </div>
+      <table class="w-full">
+        <thead class="bg-bg-sidebar/60">
+          <tr>
+            <th class="text-left px-6 py-3 text-table-head text-text-secondary">Property</th>
+            <th class="text-left px-6 py-3 text-table-head text-text-secondary">Type</th>
+            <th class="text-left px-6 py-3 text-table-head text-text-secondary">Status</th>
+            <th class="text-right px-6 py-3 text-table-head text-text-secondary">Rooms</th>
+            <th class="text-left px-6 py-3 text-table-head text-text-secondary">Occupancy Rate</th>
+            <th class="text-right px-6 py-3 text-table-head text-text-secondary">Fees Due</th>
+            <th class="text-right px-6 py-3 text-table-head text-text-secondary">Action</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div id="pagination-slot"></div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{# Usage: {% include "partials/header.html" with title="Properties" action_primary="Add Property" %} #}
+<header class="h-20 px-8 flex items-center justify-between border-b border-border">
+  <h1 class="text-title">{{ title }}</h1>
+  <div class="flex items-center gap-2">
+    {% if action_secondary %}
+      <button type="button" class="k-btn k-btn--ghost k-btn--sm" data-action="import">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        {{ action_secondary }}
+      </button>
+    {% endif %}
+    {% if action_primary %}
+      <button type="button" class="k-btn k-btn--dark k-btn--sm" data-action="add-property">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        {{ action_primary }}
+      </button>
+    {% endif %}
+  </div>
+</header>

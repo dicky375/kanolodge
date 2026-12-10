@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { height: 100%; }
+  body { @apply bg-bg-page text-text-primary; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-green/50; }
+}
+
+@layer components {
+  .k-btn {
+    @apply inline-flex items-center gap-2 rounded-control px-4 h-10 text-body font-medium transition-colors select-none;
+  }
+  .k-btn--dark  { @apply bg-btn-dark text-white hover:bg-btn-dark-hover; }
+  .k-btn--ghost { @apply bg-white border border-border text-text-primary hover:bg-bg-sidebar; }
+  .k-btn--sm    { @apply h-8 px-3 text-[13px]; }
+
+  .k-input {
+    @apply h-10 w-full rounded-control border border-border bg-white px-3 text-body text-text-primary placeholder:text-text-secondary;
+  }
+
+  .k-pill {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-[12px] font-medium;
+  }
+
+  .k-card  { @apply bg-bg-surface rounded-card border border-border; }
+  .k-frame { @apply bg-bg-surface rounded-frame shadow-frame; }
+
+  .k-skel { @apply bg-bg-sidebar rounded animate-pulse; }
+}
