@@ -4,10 +4,17 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
 
-@require_http_methods(["GET", "POST"])
-def login_view(request: HttpRequest) -> HttpResponse:
+def root_view(request: HttpRequest) -> HttpResponse:
     if request.user.is_authenticated:
         return redirect(_home_for(request.user))
+    return redirect("accounts:login")
+
+
+@require_http_methods(["GET", "POST"])
+def login_view(request: HttpRequest) -> HttpResponse:
+    # Always force a clean login — if already authed, log out so the form is usable.
+    if request.user.is_authenticated:
+        auth_logout(request)
 
     error = ""
     if request.method == "POST":
