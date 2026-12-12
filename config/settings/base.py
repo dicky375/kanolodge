@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.bookings",
     "apps.billing",
     "apps.landlord",
+    "apps.landing",
     "apps.student",
     "apps.staff",
 ]

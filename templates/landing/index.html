@@ -1,0 +1,208 @@
+{% extends "base_landing.html" %}
+{% load static %}
+
+{% block title %}KanoLodge — Find home in Kano{% endblock %}
+
+{% block content %}
+
+<header class="border-b border-border bg-white/80 backdrop-blur sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <span class="inline-flex h-7 w-7 rounded-control bg-brand-green text-white items-center justify-center font-semibold">K</span>
+      <span class="text-row-name font-semibold">KanoLodge</span>
+    </a>
+    <nav class="flex items-center gap-6 text-body">
+      <a href="/accounts/login/?next=/student/" class="text-text-secondary hover:text-text-primary">Browse</a>
+      <a href="/accounts/login/?next=/landlord/" class="text-text-secondary hover:text-text-primary">For Landlords</a>
+      <a href="/accounts/login/" class="k-btn k-btn--dark k-btn--sm">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+  <div class="space-y-6">
+    <p class="text-[12px] uppercase tracking-wider text-brand-green font-semibold">Kano · Students · Professionals</p>
+    <h1 class="text-[48px] leading-tight font-semibold">Find home in Kano.</h1>
+    <p class="text-[18px] text-text-secondary leading-relaxed max-w-lg">
+      Rooms, hostels, and shared flats near BUK, Kano Poly, and YMSU.
+      Verified landlords. No student fees.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 max-w-lg">
+      <div class="flex-1 flex items-center gap-2 h-12 rounded-control border border-border bg-white px-4">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" class="text-text-secondary"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Neighbourhood or campus" class="border-0 outline-none bg-transparent w-full text-body focus:ring-0">
+      </div>
+      <a href="/accounts/login/?next=/student/" class="k-btn k-btn--dark h-12 justify-center px-6">Browse rooms →</a>
+    </div>
+    <div class="flex items-center gap-4 pt-2">
+      <div class="flex -space-x-2">
+        <div class="h-8 w-8 rounded-full bg-brand-green/80 border-2 border-white"></div>
+        <div class="h-8 w-8 rounded-full bg-btn-dark/80 border-2 border-white"></div>
+        <div class="h-8 w-8 rounded-full bg-status-vacant-text/70 border-2 border-white"></div>
+      </div>
+      <p class="text-body text-text-secondary">Trusted by 500+ students across Kano</p>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="aspect-[4/5] rounded-frame overflow-hidden border border-border shadow-frame">
+      <img src="{% static 'images/landmarks/kurmii-2.jpeg' %}" alt="Kurmi Market, Kano" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute -bottom-6 -left-6 bg-white rounded-card border border-border shadow-frame px-4 py-3 max-w-[200px]">
+      <p class="text-[11px] text-text-secondary uppercase tracking-wide">Now serving</p>
+      <p class="text-row-name font-semibold">Kurmi Market area</p>
+      <p class="text-[12px] text-text-secondary">89 verified rooms</p>
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-border bg-bg-sidebar/60">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-body">
+    <p class="text-text-secondary">Trusted by students at</p>
+    <p class="font-semibold">Bayero University Kano</p>
+    <p class="font-semibold">Kano State Polytechnic</p>
+    <p class="font-semibold">Yusuf Maitama Sule University</p>
+    <p class="text-brand-green font-medium">+ 500 rooms near campus</p>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 py-20">
+  <div class="flex items-end justify-between mb-8">
+    <div>
+      <p class="text-[12px] uppercase tracking-wider text-brand-green font-semibold mb-2">Featured areas</p>
+      <h2 class="text-[32px] font-semibold">Where Kano students live</h2>
+    </div>
+    <a href="/accounts/login/?next=/student/" class="text-body text-brand-green font-medium hover:underline">Browse all →</a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="/accounts/login/?next=/student/" class="k-card overflow-hidden group">
+      <div class="aspect-[4/3] overflow-hidden border-b border-border">
+        <img src="{% static 'images/landmarks/Dala_Hill_the_Cradle_of_Kano_State_Nigeria.jpg' %}" alt="Dala Hill, Kano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div class="p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-row-name font-semibold">Near BUK · Dala</h3>
+          <span class="text-brand-green">→</span>
+        </div>
+        <p class="text-[13px] text-text-secondary">127 rooms · From ₦80,000/semester</p>
+      </div>
+    </a>
+
+    <a href="/accounts/login/?next=/student/" class="k-card overflow-hidden group">
+      <div class="aspect-[4/3] overflow-hidden border-b border-border">
+        <img src="{% static 'images/landmarks/kurmii-2.jpeg' %}" alt="Kurmi Market, Kano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div class="p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-row-name font-semibold">Kurmi Market area</h3>
+          <span class="text-brand-green">→</span>
+        </div>
+        <p class="text-[13px] text-text-secondary">89 rooms · From ₦65,000/semester</p>
+      </div>
+    </a>
+
+    <a href="/accounts/login/?next=/student/" class="k-card overflow-hidden group">
+      <div class="aspect-[4/3] overflow-hidden border-b border-border">
+        <img src="{% static 'images/landmarks/Yan-kura-by-Sabon-gari-market-in-Kano.webp' %}" alt="Sabon Gari Market, Kano" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div class="p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-row-name font-semibold">Sabon Gari</h3>
+          <span class="text-brand-green">→</span>
+        </div>
+        <p class="text-[13px] text-text-secondary">203 rooms · From ₦120,000/semester</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="border-t border-border bg-bg-sidebar/40">
+  <div class="max-w-6xl mx-auto px-6 py-20">
+    <div class="text-center mb-12 max-w-2xl mx-auto">
+      <p class="text-[12px] uppercase tracking-wider text-brand-green font-semibold mb-2">Why KanoLodge</p>
+      <h2 class="text-[32px] font-semibold">Built for how Kano actually rents rooms</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="h-10 w-10 rounded-control bg-brand-green/10 text-brand-green flex items-center justify-center">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3 class="text-row-name font-semibold">Verified landlords</h3>
+        <p class="text-body text-text-secondary">Every listing is reviewed. ID-checked, property-checked, no scams.</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="h-10 w-10 rounded-control bg-brand-green/10 text-brand-green flex items-center justify-center">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v12H3z"/><path d="M3 7l3-3h12l3 3"/></svg>
+        </div>
+        <h3 class="text-row-name font-semibold">No student fees</h3>
+        <p class="text-body text-text-secondary">Students never pay the platform. Landlords pay listing fees only.</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="h-10 w-10 rounded-control bg-brand-green/10 text-brand-green flex items-center justify-center">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="text-row-name font-semibold">Direct chat</h3>
+        <p class="text-body text-text-secondary">Message landlords before you visit. Ask about water, power, security.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 py-20">
+  <div class="k-frame bg-btn-dark text-white p-12 text-center space-y-6">
+    <h2 class="text-[32px] font-semibold">Own a hostel or a spare room?</h2>
+    <p class="text-[16px] text-white/70 max-w-lg mx-auto">
+      List it free. Reach thousands of verified students near BUK, Kano Poly, and YMSU.
+    </p>
+    <div class="flex items-center justify-center gap-3 pt-2">
+      <a href="/accounts/login/?next=/landlord/" class="k-btn bg-brand-green text-white hover:bg-brand-green/90 px-6 h-11">Sign up as landlord →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border">
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-6 text-body text-text-secondary">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-6 w-6 rounded bg-brand-green text-white items-center justify-center text-[10px] font-semibold">K</span>
+        <span class="font-medium text-text-primary">KanoLodge</span>
+        <span>© 2026</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-text-primary">About</a>
+        <a href="#" class="hover:text-text-primary">Contact</a>
+        <a href="#" class="hover:text-text-primary">Terms</a>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-border">
+      <p class="text-[11px] uppercase tracking-wider text-text-secondary mb-3">Landmarks of Kano</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/Dala_Hill_the_Cradle_of_Kano_State_Nigeria.jpg' %}" alt="Dala Hill" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/kurmii-2.jpeg' %}" alt="Kurmi Market" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/Gidan_Rumfa-_Emir_Palace_Kano.jpg' %}" alt="Gidan Rumfa (Emir's Palace)" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/central-mosque.jpg' %}" alt="Kano Central Mosque" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/Side-View-1.jpg' %}" alt="Kano landmark" class="w-full h-full object-cover">
+        </div>
+        <div class="rounded-card overflow-hidden border border-border aspect-[4/3]">
+          <img src="{% static 'images/landmarks/kano-govt-house.webp' %}" alt="Kano Government House" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

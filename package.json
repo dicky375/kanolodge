@@ -7,7 +7,7 @@
     "dev:js": "esbuild frontend/src/main.ts --bundle --sourcemap --watch --outfile=static/dist/main.js",
     "dev:css": "tailwindcss -i frontend/src/styles.css -o static/dist/app.css --watch",
     "build": "npm run typecheck && npm run build:js && npm run build:css",
-    "build:js": "esbuild frontend/src/main.ts --bundle --minify --target=es2020 --outfile=static/dist/main.js",
+    "build:js": "esbuild frontend/src/main.ts --bundle --target=es2020 --minify-whitespace --minify-syntax --outfile=static/dist/main.js",
     "build:css": "tailwindcss -i frontend/src/styles.css -o static/dist/app.css --minify",
     "typecheck": "tsc --noEmit"
   },

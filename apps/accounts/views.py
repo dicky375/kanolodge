@@ -12,9 +12,8 @@ def root_view(request: HttpRequest) -> HttpResponse:
 
 @require_http_methods(["GET", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
-    # Always force a clean login — if already authed, log out so the form is usable.
     if request.user.is_authenticated:
-        auth_logout(request)
+        return redirect(_next_or_home(request))
 
     error = ""
     if request.method == "POST":
@@ -23,10 +22,13 @@ def login_view(request: HttpRequest) -> HttpResponse:
         user = authenticate(request, username=username, password=password)
         if user is not None:
             auth_login(request, user)
-            return redirect(_home_for(user))
+            return redirect(_next_or_home(request, user))
         error = "Invalid credentials"
 
-    return render(request, "accounts/login.html", {"error": error})
+    return render(request, "accounts/login.html", {
+        "error": error,
+        "next": request.GET.get("next", ""),
+    })
 
 
 def logout_view(request: HttpRequest) -> HttpResponse:
@@ -41,3 +43,11 @@ def _home_for(user) -> str:
     if role == "staff":
         return "staff:home"
     return "landlord:home"
+
+
+def _next_or_home(request, user=None) -> str:
+    nxt = request.GET.get("next", "").strip()
+    if nxt and nxt.startswith("/"):
+        return nxt
+    u = user or request.user
+    return _home_for(u)
